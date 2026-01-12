@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mawa Kart - Best Online Shopping App</title>
+    <title>Mawa Kart - Shop Online</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,11 +18,11 @@
                 extend: {
                     colors: {
                         mawa: {
-                            primary: '#2563eb', // Royal Blue
-                            dark: '#1e3a8a',    // Dark Blue
-                            accent: '#facc15',  // Bright Yellow
-                            light: '#eff6ff',   // Light Blue bg
-                            text: '#1f2937'     // Dark Gray text
+                            primary: '#4f46e5', // Indigo Blue (Modern)
+                            dark: '#312e81',    // Deep Indigo
+                            accent: '#f59e0b',  // Amber/Gold
+                            light: '#f3f4f6',   // Light Gray bg
+                            text: '#111827'     // Near Black
                         }
                     }
                 }
@@ -30,7 +30,7 @@
         }
     </script>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f9fafb; }
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -111,14 +111,14 @@
         const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'default-app-id';
         const provider = new GoogleAuthProvider();
 
-        // --- MOCK DATA ---
+        // --- MOCK DATA (GENERIC NAMES - NO BRANDS) ---
         const INITIAL_PRODUCTS = [
-            { id: 'p1', title: 'Smart Home Speaker with Assistant', price: 49.99, category: 'Electronics', rating: 4.5, reviews: 12500, image: 'https://images.unsplash.com/photo-1543512214-318c77a07293?auto=format&fit=crop&w=800&q=80', description: 'Experience premium sound and smart home control with our latest speaker.' },
-            { id: 'p2', title: 'Premium Cotton Crew Neck T-Shirt', price: 15.99, category: 'Fashion', rating: 4.2, reviews: 850, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80', description: 'Soft, breathable cotton. Classic fit for everyday comfort.' },
-            { id: 'p3', title: 'Noise Cancelling Wireless Headphones', price: 348.00, category: 'Electronics', rating: 4.8, reviews: 3400, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80', description: 'Industry-leading noise cancellation for immersive listening.' },
-            { id: 'p4', title: 'Atomic Habits: Build Good Habits', price: 13.79, category: 'Books', rating: 4.9, reviews: 50000, image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80', description: 'A proven framework for improving every day.' },
-            { id: 'p5', title: 'Minimalist Watch for Men', price: 120.00, category: 'Fashion', rating: 4.6, reviews: 400, image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', description: 'Elegant design suitable for any occasion.' },
-             { id: 'p6', title: 'Running Shoes - Performance', price: 85.00, category: 'Fashion', rating: 4.7, reviews: 2100, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80', description: 'Lightweight and durable running shoes.' }
+            { id: 'p1', title: 'Smart AI Home Assistant Speaker', price: 49.99, category: 'Electronics', rating: 4.5, reviews: 12500, image: 'https://images.unsplash.com/photo-1543512214-318c77a07293?auto=format&fit=crop&w=800&q=80', description: 'Experience premium sound and smart home control with our latest AI speaker.' },
+            { id: 'p2', title: 'Classic Comfort Cotton T-Shirt', price: 15.99, category: 'Fashion', rating: 4.2, reviews: 850, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80', description: 'Soft, breathable cotton. Classic fit for everyday comfort.' },
+            { id: 'p3', title: 'Pro Noise Cancelling Headphones', price: 348.00, category: 'Electronics', rating: 4.8, reviews: 3400, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80', description: 'Industry-leading noise cancellation for immersive listening.' },
+            { id: 'p4', title: 'Success Habits: Daily Guide', price: 13.79, category: 'Books', rating: 4.9, reviews: 50000, image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80', description: 'A proven framework for improving every day.' },
+            { id: 'p5', title: 'Elegant Minimalist Watch', price: 120.00, category: 'Fashion', rating: 4.6, reviews: 400, image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', description: 'Elegant design suitable for any occasion.' },
+             { id: 'p6', title: 'Marathon Performance Shoes', price: 85.00, category: 'Fashion', rating: 4.7, reviews: 2100, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80', description: 'Lightweight and durable running shoes.' }
         ];
 
         // --- AUTH & DATA SYNC ---
@@ -399,11 +399,6 @@
                         <span class="text-2xl font-extrabold tracking-tight">Mawa<span class="text-mawa-accent">Kart</span></span>
                     </div>
 
-                    <div class="hidden md:flex flex-col text-xs cursor-pointer hover:opacity-80">
-                        <span class="text-blue-100">Delivering to</span>
-                        <span class="font-bold text-white">Hyderabad</span>
-                    </div>
-
                     <div class="flex-grow flex h-11 rounded-lg overflow-hidden relative shadow-inner">
                         <input 
                             id="searchInput"
@@ -420,36 +415,34 @@
                         ${suggestionsHTML}
                     </div>
 
-                    <div onclick="logout()" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80">
-                        <span class="text-blue-100">Hello, ${state.user ? state.user.displayName.split(' ')[0] : 'User'}</span>
-                        <span class="font-bold">Sign Out</span>
-                    </div>
-
-                    <div onclick="setView('orders')" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80">
-                        <span class="text-blue-100">My</span>
+                    <div onclick="setView('orders')" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80 items-center">
+                        <i class="ph-bold ph-package text-xl mb-1"></i>
                         <span class="font-bold">Orders</span>
                     </div>
 
-                    <div onclick="setView('cart')" class="flex items-center gap-1 cursor-pointer hover:opacity-80 relative">
+                    <div onclick="setView('cart')" class="flex flex-col items-center cursor-pointer hover:opacity-80 relative">
                         <div class="relative">
-                            <i class="ph-bold ph-shopping-cart text-3xl"></i>
-                            <span class="absolute -top-2 -right-2 bg-mawa-accent text-mawa-dark text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-mawa-primary">
+                            <i class="ph-bold ph-shopping-cart text-xl mb-1"></i>
+                            <span class="absolute -top-2 -right-2 bg-mawa-accent text-mawa-dark text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center border border-mawa-primary">
                                 ${cartCount}
                             </span>
                         </div>
-                        <span class="hidden sm:inline font-bold text-sm mt-2">Cart</span>
+                        <span class="hidden sm:inline font-bold text-xs">Cart</span>
+                    </div>
+                    
+                    <div onclick="logout()" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80 items-center">
+                        <i class="ph-bold ph-sign-out text-xl mb-1"></i>
+                        <span class="font-bold">Logout</span>
                     </div>
                 </div>
                 
-                <div class="bg-mawa-dark text-white text-sm py-2 px-4 flex items-center gap-6 overflow-x-auto whitespace-nowrap shadow-inner">
-                    <div class="flex items-center gap-2 cursor-pointer font-bold">
-                        <i class="ph-bold ph-list text-lg"></i> Categories
-                    </div>
-                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Top Deals</span>
-                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Mobiles</span>
+                <div class="bg-mawa-dark text-white text-sm py-2 px-4 flex items-center gap-6 overflow-x-auto whitespace-nowrap shadow-inner justify-center">
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors font-semibold">Home</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Best Sellers</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">New Arrivals</span>
                     <span class="cursor-pointer hover:text-mawa-accent transition-colors">Electronics</span>
                     <span class="cursor-pointer hover:text-mawa-accent transition-colors">Fashion</span>
-                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Home</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Deals</span>
                 </div>
             </header>
             `;
@@ -457,11 +450,12 @@
 
         function renderHero() {
             return `
-            <div class="relative w-full h-[200px] md:h-[350px] bg-gradient-to-r from-blue-500 to-purple-600 overflow-hidden shadow-lg mb-6">
+            <div class="relative w-full h-[200px] md:h-[350px] bg-gradient-to-r from-indigo-600 to-blue-500 overflow-hidden shadow-lg mb-6">
                 <div class="absolute inset-0 flex items-center justify-center text-white">
-                   <div class="text-center">
-                        <h1 class="text-4xl md:text-6xl font-extrabold mb-2 drop-shadow-md">Big Savings Festival</h1>
-                        <p class="text-xl md:text-2xl font-light opacity-90">Up to 60% off on top brands</p>
+                   <div class="text-center px-4">
+                        <h1 class="text-3xl md:text-5xl font-extrabold mb-3 drop-shadow-md">Super Sale is Live!</h1>
+                        <p class="text-lg md:text-xl font-light opacity-90 mb-6">Grab the best deals on premium items today.</p>
+                        <button class="bg-white text-mawa-primary font-bold py-2 px-6 rounded-full hover:bg-gray-100 transition-colors">Shop Now</button>
                    </div>
                 </div>
             </div>`;
@@ -483,11 +477,11 @@
                         <span class="text-xs align-top font-bold">₹</span>
                         <span class="text-2xl font-bold text-gray-900">${formatPrice(p.price)}</span>
                     </div>
-                    <p class="text-xs text-green-600 font-medium bg-green-50 inline-block px-2 py-0.5 rounded">Free Delivery</p>
+                    <p class="text-xs text-green-600 font-medium bg-green-50 inline-block px-2 py-0.5 rounded">Fast Shipping</p>
                 </div>
                 <div class="p-4 pt-0">
-                    <button onclick="addToCart('${p.id}')" class="w-full bg-mawa-accent text-mawa-dark hover:bg-yellow-400 font-bold py-2 rounded-lg shadow-sm active:scale-95 transition-all">
-                        Add to Cart
+                    <button onclick="addToCart('${p.id}')" class="w-full bg-mawa-primary text-white hover:bg-mawa-dark font-bold py-2 rounded-lg shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-shopping-cart-simple"></i> Add to Cart
                     </button>
                 </div>
             </div>`;
@@ -505,7 +499,7 @@
             return `
             ${renderHero()}
             <div class="max-w-[1500px] mx-auto px-4 pb-10">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Recommended for You</h2>
+                <h2 class="text-2xl font-bold mb-6 text-gray-800 border-l-4 border-mawa-accent pl-3">Featured Products</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     ${productsToShow.map(p => renderProductCard(p)).join('')}
                 </div>
@@ -534,13 +528,13 @@
                         </div>
                         <div class="my-6 p-4 bg-gray-50 rounded-xl border border-gray-100">
                             <div class="flex items-baseline gap-2">
-                                <span class="text-red-600 text-lg font-bold">-15% </span>
+                                <span class="text-green-600 text-lg font-bold">Deal Price</span>
                                 <span class="text-4xl font-extrabold text-gray-900">₹${formatPrice(p.price)}</span>
                             </div>
                             <div class="text-gray-500 text-sm mt-1">M.R.P.: <span class="line-through">₹${formatPrice(p.price * 1.15)}</span></div>
                         </div>
                         <div class="space-y-4 text-gray-700">
-                            <div class="flex gap-4"><span class="font-bold w-24">Brand:</span> <span>Generic</span></div>
+                            <div class="flex gap-4"><span class="font-bold w-24">Brand:</span> <span>Premium Generic</span></div>
                             <div class="flex gap-4"><span class="font-bold w-24">Category:</span> <span>${p.category}</span></div>
                             <div class="leading-relaxed border-t pt-4 mt-4">${p.description}</div>
                         </div>
@@ -551,8 +545,8 @@
                             <h3 class="text-2xl font-bold text-gray-900 mb-2">₹${formatPrice(p.price)}</h3>
                             <p class="text-sm text-green-600 font-bold mb-6">In Stock</p>
                             
-                            <button onclick="addToCart('${p.id}')" class="w-full bg-mawa-accent text-mawa-dark hover:bg-yellow-400 rounded-xl py-3 mb-3 shadow-sm font-bold transition-all">Add to Cart</button>
-                            <button onclick="addToCart('${p.id}'); setView('cart')" class="w-full bg-mawa-primary text-white hover:bg-blue-700 rounded-xl py-3 shadow-sm font-bold transition-all">Buy Now</button>
+                            <button onclick="addToCart('${p.id}')" class="w-full bg-white border-2 border-mawa-primary text-mawa-primary hover:bg-blue-50 rounded-xl py-3 mb-3 shadow-sm font-bold transition-all">Add to Cart</button>
+                            <button onclick="addToCart('${p.id}'); setView('cart')" class="w-full bg-mawa-primary text-white hover:bg-mawa-dark rounded-xl py-3 shadow-sm font-bold transition-all">Buy Now</button>
                             
                             <div class="mt-6 text-xs text-gray-500 space-y-2 border-t pt-4">
                                 <div class="flex justify-between"><span>Ships from</span> <span class="font-bold">Mawa Kart</span></div>
@@ -571,7 +565,7 @@
                     <i class="ph-duotone ph-shopping-cart text-6xl text-gray-300 mb-4"></i>
                     <h2 class="text-2xl font-bold mb-2 text-gray-800">Your Cart is empty</h2>
                     <p class="text-gray-500 mb-6">Looks like you haven't added anything to your cart yet.</p>
-                    <button onclick="setView('home')" class="bg-mawa-primary text-white px-8 py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors">Start Shopping</button>
+                    <button onclick="setView('home')" class="bg-mawa-primary text-white px-8 py-2 rounded-lg font-bold hover:bg-mawa-dark transition-colors">Start Shopping</button>
                 </div>`;
             }
 
@@ -642,7 +636,7 @@
                     </div>
                     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                         <h3 class="font-bold text-lg text-gray-900 mb-6 border-b pb-2">2. Payment Method</h3>
-                        <div class="bg-blue-50 border border-blue-100 p-6 rounded-xl mb-6">
+                        <div class="bg-indigo-50 border border-indigo-100 p-6 rounded-xl mb-6">
                             <div class="flex items-center gap-3 mb-4 font-bold text-mawa-primary">
                                 <i class="ph-fill ph-credit-card text-2xl"></i> Card Payment
                             </div>
@@ -651,14 +645,14 @@
                                 <input type="text" placeholder="MM/YY" class="border border-gray-300 p-3 rounded-lg bg-white w-full" disabled>
                                 <input type="text" placeholder="CVV" class="border border-gray-300 p-3 rounded-lg bg-white w-full" disabled>
                             </div>
-                            <p class="text-xs text-blue-600 mt-3 flex items-center gap-1"><i class="ph-bold ph-info"></i> This is a secure mock payment environment.</p>
+                            <p class="text-xs text-indigo-600 mt-3 flex items-center gap-1"><i class="ph-bold ph-info"></i> This is a secure mock payment environment.</p>
                         </div>
                         <div class="flex justify-between items-center pt-4 border-t border-gray-100">
                             <div>
                                 <div class="text-sm text-gray-500">Order Total</div>
                                 <div class="text-3xl font-bold text-gray-900">₹${totalINR}</div>
                             </div>
-                            <button id="checkoutBtn" onclick="placeOrder()" class="bg-mawa-primary hover:bg-blue-700 text-white px-8 py-3 rounded-xl shadow-lg font-bold transition-all">Place Order</button>
+                            <button id="checkoutBtn" onclick="placeOrder()" class="bg-mawa-primary hover:bg-mawa-dark text-white px-8 py-3 rounded-xl shadow-lg font-bold transition-all">Place Order</button>
                         </div>
                     </div>
                 </div>
@@ -715,7 +709,7 @@
                             <input name="category" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Category" required>
                             <input name="image" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Image URL (Unsplash/etc)" required>
                             <textarea name="description" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Description" rows="3"></textarea>
-                            <button type="submit" class="w-full bg-mawa-primary text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all">Add Product</button>
+                            <button type="submit" class="w-full bg-mawa-primary text-white py-3 rounded-lg font-bold hover:bg-mawa-dark transition-all">Add Product</button>
                         </form>
                     </div>
                     <div class="md:col-span-2 space-y-4">
@@ -739,26 +733,42 @@
 
         function renderFooter() {
             return `
-            <footer class="bg-gray-900 text-gray-300 mt-auto">
-                <div class="max-w-[1500px] mx-auto py-12 grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-sm">
+            <footer class="bg-white border-t border-gray-200 mt-auto">
+                <div class="max-w-[1500px] mx-auto py-12 grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-sm text-gray-600">
                     <div>
-                        <h4 class="font-bold text-white mb-4 text-lg">Mawa Kart</h4>
-                        <ul class="space-y-2"><li>About Us</li><li>Careers</li><li>Press</li></ul>
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">Mawa Kart</h4>
+                        <ul class="space-y-2">
+                            <li class="hover:text-mawa-primary cursor-pointer">About Us</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Careers</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Press</li>
+                        </ul>
                     </div>
                     <div>
-                        <h4 class="font-bold text-white mb-4 text-lg">Help</h4>
-                        <ul class="space-y-2"><li>Payments</li><li>Shipping</li><li>Returns</li></ul>
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">Help</h4>
+                        <ul class="space-y-2">
+                            <li class="hover:text-mawa-primary cursor-pointer">Payments</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Shipping</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Returns</li>
+                        </ul>
                     </div>
                     <div>
-                        <h4 class="font-bold text-white mb-4 text-lg">Policy</h4>
-                        <ul class="space-y-2"><li>Return Policy</li><li>Terms of Use</li><li>Security</li></ul>
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">Policy</h4>
+                        <ul class="space-y-2">
+                            <li class="hover:text-mawa-primary cursor-pointer">Return Policy</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Terms of Use</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Security</li>
+                        </ul>
                     </div>
                     <div>
-                        <h4 class="font-bold text-white mb-4 text-lg">Social</h4>
-                        <ul class="space-y-2"><li>Twitter</li><li>Facebook</li><li>Instagram</li></ul>
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">Social</h4>
+                        <ul class="space-y-2">
+                            <li class="hover:text-mawa-primary cursor-pointer">Twitter</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Facebook</li>
+                            <li class="hover:text-mawa-primary cursor-pointer">Instagram</li>
+                        </ul>
                     </div>
                 </div>
-                <div class="border-t border-gray-800 py-8 text-center text-sm text-gray-500">
+                <div class="border-t border-gray-200 py-8 text-center text-sm text-gray-500">
                     © 2024 Mawa Kart. All rights reserved. Made with ❤️ for Mawa.
                 </div>
             </footer>`;
@@ -795,4 +805,4 @@
 
     </script>
 </body>
-</html>
+    </html>
