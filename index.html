@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon.in Clone</title>
+    <title>Mawa Kart - Best Online Shopping App</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,12 +17,12 @@
             theme: {
                 extend: {
                     colors: {
-                        amazon: {
-                            dark: '#131921',
-                            light: '#232f3e',
-                            yellow: '#febd69',
-                            orange: '#cd9042',
-                            blue: '#007185'
+                        mawa: {
+                            primary: '#2563eb', // Royal Blue
+                            dark: '#1e3a8a',    // Dark Blue
+                            accent: '#facc15',  // Bright Yellow
+                            light: '#eff6ff',   // Light Blue bg
+                            text: '#1f2937'     // Dark Gray text
                         }
                     }
                 }
@@ -30,7 +30,7 @@
         }
     </script>
     <style>
-        body { font-family: 'Arial', sans-serif; background-color: #ffffff; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -48,7 +48,7 @@
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen text-gray-800">
 
     <!-- Global Error Banner -->
     <div id="error-banner" class="hidden bg-red-600 text-white text-center p-4 font-bold sticky top-0 z-[100]"></div>
@@ -113,23 +113,22 @@
 
         // --- MOCK DATA ---
         const INITIAL_PRODUCTS = [
-            { id: 'p1', title: 'Echo Dot (5th Gen) | Smart speaker with Alexa', price: 49.99, category: 'Electronics', rating: 4.5, reviews: 12500, image: 'https://m.media-amazon.com/images/I/719c1scgMRL._AC_SL1500_.jpg', description: 'Improved audio experience compared to any previous Echo Dot with Alexa.' },
-            { id: 'p2', title: 'Men\'s Cotton Classic Fit Crew Neck T-Shirt', price: 15.99, category: 'Fashion', rating: 4.2, reviews: 850, image: 'https://m.media-amazon.com/images/I/71-3eL2VwLL._AC_UL1500_.jpg', description: 'Soft, breathable cotton. Classic fit for everyday comfort.' },
-            { id: 'p3', title: 'Sony WH-1000XM5 Wireless Noise Cancelling Headphones', price: 348.00, category: 'Electronics', rating: 4.8, reviews: 3400, image: 'https://m.media-amazon.com/images/I/61+ySfXXxFL._AC_SL1500_.jpg', description: 'Industry-leading noise cancellation.' },
-            { id: 'p4', title: 'Atomic Habits: An Easy & Proven Way to Build Good Habits', price: 13.79, category: 'Books', rating: 4.9, reviews: 50000, image: 'https://m.media-amazon.com/images/I/81wgcld4wxL._SL1500_.jpg', description: 'Proven framework for improving--every day.' }
+            { id: 'p1', title: 'Smart Home Speaker with Assistant', price: 49.99, category: 'Electronics', rating: 4.5, reviews: 12500, image: 'https://images.unsplash.com/photo-1543512214-318c77a07293?auto=format&fit=crop&w=800&q=80', description: 'Experience premium sound and smart home control with our latest speaker.' },
+            { id: 'p2', title: 'Premium Cotton Crew Neck T-Shirt', price: 15.99, category: 'Fashion', rating: 4.2, reviews: 850, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80', description: 'Soft, breathable cotton. Classic fit for everyday comfort.' },
+            { id: 'p3', title: 'Noise Cancelling Wireless Headphones', price: 348.00, category: 'Electronics', rating: 4.8, reviews: 3400, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80', description: 'Industry-leading noise cancellation for immersive listening.' },
+            { id: 'p4', title: 'Atomic Habits: Build Good Habits', price: 13.79, category: 'Books', rating: 4.9, reviews: 50000, image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80', description: 'A proven framework for improving every day.' },
+            { id: 'p5', title: 'Minimalist Watch for Men', price: 120.00, category: 'Fashion', rating: 4.6, reviews: 400, image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', description: 'Elegant design suitable for any occasion.' },
+             { id: 'p6', title: 'Running Shoes - Performance', price: 85.00, category: 'Fashion', rating: 4.7, reviews: 2100, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80', description: 'Lightweight and durable running shoes.' }
         ];
 
         // --- AUTH & DATA SYNC ---
         async function initApp() {
-            // Mawa, we NO LONGER sign in anonymously. User MUST login.
-            // Check for custom token (preview env)
             if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
                 try {
                     await signInWithCustomToken(auth, window.__initial_auth_token);
                 } catch(e) { console.error("Token auth failed", e); }
             }
 
-            // Stop loading spinner after 2 seconds if no user is found (to show login screen)
             setTimeout(() => {
                 if (state.loading && !state.user) {
                     state.loading = false;
@@ -140,11 +139,11 @@
             onAuthStateChanged(auth, (user) => {
                 state.user = user;
                 if(user) {
-                    showToast(`Welcome back, ${user.displayName || 'User'}!`);
+                    showToast(`Namaste, ${user.displayName || 'Friend'}!`);
                     syncData();
                 } else {
                     state.loading = false;
-                    render(); // Shows login screen
+                    render();
                 }
             });
         }
@@ -152,16 +151,9 @@
         window.loginWithGoogle = async () => {
             try {
                 await signInWithPopup(auth, provider);
-                // Page will auto re-render via onAuthStateChanged
             } catch (error) {
                 console.error("Login Failed:", error);
-                if (error.code === 'auth/operation-not-allowed') {
-                     showToast("Enable Google Auth in Firebase Console!", "error");
-                } else if (error.code === 'auth/popup-blocked') {
-                     showToast("Popup Blocked. Allow popups for this site.", "error");
-                } else {
-                     showToast(`Login Failed: ${error.message}`, "error");
-                }
+                 showToast(`Login Failed: ${error.message}`, "error");
             }
         };
 
@@ -173,7 +165,6 @@
         };
 
         function syncData() {
-            // 1. Sync Products
             const productsRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
             onSnapshot(productsRef, (snapshot) => {
                 const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -181,7 +172,6 @@
                 
                 if (items.length === 0) {
                     state.products = INITIAL_PRODUCTS;
-                    // Try seed
                     INITIAL_PRODUCTS.forEach(async (p) => {
                         try { await setDoc(doc(productsRef, p.id), p); } catch(e) {}
                     });
@@ -194,7 +184,6 @@
                 render();
             });
 
-            // 2. Sync Cart
             if (state.user) {
                 const cartRef = collection(db, 'artifacts', appId, 'users', state.user.uid, 'cart');
                 onSnapshot(cartRef, (snapshot) => {
@@ -243,7 +232,7 @@
         };
 
         window.addToCart = async (productId) => {
-            if (!state.user) return; // Should not happen due to login gate
+            if (!state.user) return;
             const product = state.products.find(p => p.id === productId);
             const existingItem = state.cart.find(item => item.productId === productId);
             const cartRef = collection(db, 'artifacts', appId, 'users', state.user.uid, 'cart');
@@ -260,7 +249,7 @@
                         quantity: 1
                     });
                 }
-                showToast("✅ Added to Cart");
+                showToast("Item added to Cart");
             } catch (e) {
                 showToast("Error adding to cart", "error");
             }
@@ -296,7 +285,7 @@
                 );
                 await Promise.all(deletePromises);
 
-                showToast("🎉 Order Placed Successfully!");
+                showToast("Order Placed Successfully!");
                 window.setView('orders');
             }, 2000);
         };
@@ -330,7 +319,7 @@
         function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const colorClass = type === 'error' ? 'bg-red-600 border-red-700' : 'bg-green-600 border-green-700';
+            const colorClass = type === 'error' ? 'bg-red-600 border-red-700' : 'bg-mawa-primary border-blue-700';
             const icon = type === 'error' ? '<i class="ph-bold ph-warning-circle"></i>' : '<i class="ph-bold ph-check-circle"></i>';
             toast.className = `toast px-6 py-3 rounded-md shadow-lg text-white font-medium flex items-center gap-2 border-l-4 ${colorClass}`;
             toast.innerHTML = `${icon} <span>${msg}</span>`;
@@ -343,7 +332,7 @@
         }
 
         function renderStars(rating) {
-            let html = '<div class="flex text-amazon-yellow">';
+            let html = '<div class="flex text-mawa-accent">';
             for(let i=0; i<5; i++) {
                 if(i < Math.floor(rating)) html += '<i class="ph-fill ph-star"></i>';
                 else html += '<i class="ph ph-star text-gray-300"></i>';
@@ -356,41 +345,26 @@
 
         function renderLogin() {
             return `
-            <div class="flex flex-col items-center justify-center min-h-screen bg-white">
+            <div class="flex flex-col items-center justify-center min-h-screen bg-mawa-light">
                 <div class="mb-8">
-                     <span class="text-4xl font-bold tracking-tighter">amazon<span class="text-amazon-orange">.in</span></span>
+                     <span class="text-5xl font-extrabold text-mawa-primary tracking-tighter drop-shadow-sm">Mawa<span class="text-mawa-accent">Kart</span></span>
                 </div>
                 
-                <div class="border border-gray-300 p-8 rounded w-full max-w-sm shadow-sm">
-                    <h1 class="text-3xl font-normal mb-4">Sign in</h1>
+                <div class="bg-white border border-gray-200 p-8 rounded-xl w-full max-w-sm shadow-xl">
+                    <h1 class="text-2xl font-bold mb-6 text-center text-gray-800">Welcome Back!</h1>
                     
-                    <button onclick="loginWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded shadow-sm transition-all mb-4">
+                    <button onclick="loginWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-3 px-4 rounded-lg shadow-sm transition-all mb-4">
                         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
                         Sign in with Google
                     </button>
                     
-                    <div class="text-xs text-gray-600 mt-4 leading-relaxed">
-                        By continuing, you agree to Amazon's <span class="text-blue-600 hover:underline cursor-pointer">Conditions of Use</span> and <span class="text-blue-600 hover:underline cursor-pointer">Privacy Notice</span>.
+                    <div class="text-xs text-gray-500 mt-6 text-center leading-relaxed">
+                        By continuing, you accept Mawa Kart's <span class="text-mawa-primary hover:underline cursor-pointer">Terms</span> & <span class="text-mawa-primary hover:underline cursor-pointer">Privacy Policy</span>.
                     </div>
                 </div>
 
-                <div class="my-4 w-full max-w-sm flex items-center gap-2">
-                    <div class="h-px bg-gray-200 flex-grow"></div>
-                    <span class="text-xs text-gray-400">New to Amazon?</span>
-                    <div class="h-px bg-gray-200 flex-grow"></div>
-                </div>
-
-                <button class="w-full max-w-sm bg-gray-100 border border-gray-300 rounded py-1.5 text-sm shadow-sm hover:bg-gray-200 text-gray-700">
-                    Create your Amazon account
-                </button>
-                
-                <div class="mt-8 border-t w-full">
-                    <div class="flex justify-center gap-8 text-xs text-blue-600 pt-4">
-                         <span class="hover:underline cursor-pointer">Conditions of Use</span>
-                         <span class="hover:underline cursor-pointer">Privacy Notice</span>
-                         <span class="hover:underline cursor-pointer">Help</span>
-                    </div>
-                    <div class="text-center text-xs text-gray-500 mt-2">© 1996-2024, Amazon.com, Inc. or its affiliates</div>
+                <div class="mt-8 text-center text-xs text-gray-400">
+                    © 2024 Mawa Kart. All rights reserved.
                 </div>
             </div>`;
         }
@@ -408,109 +382,395 @@
             let suggestionsHTML = '';
             if (state.showSuggestions && state.searchQuery) {
                 suggestionsHTML = `
-                <div class="absolute top-10 left-0 right-0 bg-white text-black border border-gray-200 shadow-lg z-50 max-h-60 overflow-y-auto rounded-b-md">
+                <div class="absolute top-12 left-0 right-0 bg-white text-black border border-gray-100 shadow-xl z-50 max-h-60 overflow-y-auto rounded-lg">
                     ${filtered.length > 0 ? filtered.map(p => `
-                        <div onclick="selectSuggestion('${p.id}')" class="p-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2 border-b border-gray-100">
+                        <div onclick="selectSuggestion('${p.id}')" class="p-3 hover:bg-blue-50 cursor-pointer flex items-center gap-3 border-b border-gray-50 last:border-0">
                             <i class="ph ph-magnifying-glass text-gray-400"></i>
-                            <span class="text-sm font-medium line-clamp-1">${p.title}</span>
+                            <span class="text-sm font-medium line-clamp-1 text-gray-700">${p.title}</span>
                         </div>
-                    `).join('') : '<div class="p-3 text-sm text-gray-500">No products found</div>'}
+                    `).join('') : '<div class="p-4 text-sm text-gray-500 text-center">No products found</div>'}
                 </div>`;
             }
 
             return `
-            <header class="bg-amazon-dark text-white sticky top-0 z-50">
-                <div class="flex items-center p-2 gap-4 max-w-[1500px] mx-auto">
-                    <div onclick="setView('home')" class="cursor-pointer border border-transparent hover:border-white p-1 rounded flex flex-col leading-none">
-                        <span class="text-xl font-bold tracking-tighter">amazon<span class="text-amazon-yellow">.in</span></span>
+            <header class="bg-mawa-primary text-white sticky top-0 z-50 shadow-md">
+                <div class="flex items-center p-3 gap-6 max-w-[1500px] mx-auto">
+                    <div onclick="setView('home')" class="cursor-pointer flex flex-col leading-none hover:scale-105 transition-transform">
+                        <span class="text-2xl font-extrabold tracking-tight">Mawa<span class="text-mawa-accent">Kart</span></span>
                     </div>
 
-                    <div class="hidden md:flex flex-col text-xs border border-transparent hover:border-white p-1 rounded cursor-pointer">
-                        <span class="text-gray-300">Deliver to</span>
-                        <span class="font-bold">India</span>
+                    <div class="hidden md:flex flex-col text-xs cursor-pointer hover:opacity-80">
+                        <span class="text-blue-100">Delivering to</span>
+                        <span class="font-bold text-white">Hyderabad</span>
                     </div>
 
-                    <div class="flex-grow flex h-10 rounded overflow-hidden focus-within:ring-2 focus-within:ring-amazon-yellow relative">
-                        <select class="bg-gray-100 text-black text-xs p-2 border-r border-gray-300 w-14 hidden sm:block">
-                            <option>All</option>
-                        </select>
+                    <div class="flex-grow flex h-11 rounded-lg overflow-hidden relative shadow-inner">
                         <input 
                             id="searchInput"
                             type="text" 
-                            class="flex-grow p-2 text-black outline-none"
-                            placeholder="Search Amazon"
+                            class="flex-grow p-3 pl-4 text-gray-800 outline-none"
+                            placeholder="Search for products..."
                             value="${state.searchQuery}"
                             oninput="updateSearch(this.value)"
                             onfocus="updateSearch(this.value)"
                         />
-                        <button class="bg-amazon-yellow hover:bg-amazon-orange p-2 px-4 text-gray-900">
-                            <i class="ph ph-magnifying-glass text-xl"></i>
+                        <button class="bg-mawa-accent hover:bg-yellow-400 p-2 px-6 text-mawa-dark transition-colors">
+                            <i class="ph-bold ph-magnifying-glass text-xl"></i>
                         </button>
                         ${suggestionsHTML}
                     </div>
 
-                    <div onclick="logout()" class="hidden sm:flex flex-col text-xs border border-transparent hover:border-white p-1 rounded cursor-pointer">
-                        <span class="text-gray-300">Hello, ${state.user ? state.user.displayName.split(' ')[0] : 'User'}</span>
+                    <div onclick="logout()" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80">
+                        <span class="text-blue-100">Hello, ${state.user ? state.user.displayName.split(' ')[0] : 'User'}</span>
                         <span class="font-bold">Sign Out</span>
                     </div>
 
-                    <div onclick="setView('orders')" class="hidden sm:flex flex-col text-xs border border-transparent hover:border-white p-1 rounded cursor-pointer">
-                        <span class="text-gray-300">Returns</span>
-                        <span class="font-bold">& Orders</span>
+                    <div onclick="setView('orders')" class="hidden sm:flex flex-col text-xs cursor-pointer hover:opacity-80">
+                        <span class="text-blue-100">My</span>
+                        <span class="font-bold">Orders</span>
                     </div>
 
-                    <div onclick="setView('cart')" class="flex items-end cursor-pointer border border-transparent hover:border-white p-1 rounded relative">
-                        <i class="ph ph-shopping-cart text-3xl"></i>
-                        <span class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1 bg-amazon-yellow text-gray-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                            ${cartCount}
-                        </span>
-                        <span class="hidden sm:inline font-bold text-sm ml-1 mb-1">Cart</span>
+                    <div onclick="setView('cart')" class="flex items-center gap-1 cursor-pointer hover:opacity-80 relative">
+                        <div class="relative">
+                            <i class="ph-bold ph-shopping-cart text-3xl"></i>
+                            <span class="absolute -top-2 -right-2 bg-mawa-accent text-mawa-dark text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-mawa-primary">
+                                ${cartCount}
+                            </span>
+                        </div>
+                        <span class="hidden sm:inline font-bold text-sm mt-2">Cart</span>
                     </div>
                 </div>
                 
-                <div class="bg-amazon-light text-white text-sm p-2 flex items-center gap-4 overflow-x-auto whitespace-nowrap">
-                    <div class="flex items-center gap-1 cursor-pointer font-bold">
-                        <i class="ph ph-list text-lg"></i> All
+                <div class="bg-mawa-dark text-white text-sm py-2 px-4 flex items-center gap-6 overflow-x-auto whitespace-nowrap shadow-inner">
+                    <div class="flex items-center gap-2 cursor-pointer font-bold">
+                        <i class="ph-bold ph-list text-lg"></i> Categories
                     </div>
-                    <span class="cursor-pointer hover:underline">Fresh</span>
-                    <span class="cursor-pointer hover:underline">Amazon miniTV</span>
-                    <span class="cursor-pointer hover:underline">Sell</span>
-                    <span class="cursor-pointer hover:underline">Best Sellers</span>
-                    <span class="cursor-pointer hover:underline">Electronics</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Top Deals</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Mobiles</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Electronics</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Fashion</span>
+                    <span class="cursor-pointer hover:text-mawa-accent transition-colors">Home</span>
                 </div>
             </header>
             `;
         }
 
-        // ... (renderHero, renderProductCard, renderHome, renderProductDetails, renderCart, renderCheckout, renderOrders, renderAdmin, renderFooter functions kept same as before but just ensuring they are present) ...
-
         function renderHero() {
-            return `<div class="relative w-full h-[200px] md:h-[350px] bg-gradient-to-b from-gray-200 to-gray-100 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center bg-gray-300"><img src="https://m.media-amazon.com/images/I/61lwJy4B8PL._SX3000_.jpg" class="object-cover w-full h-full opacity-90"><div class="absolute inset-0 bg-gradient-to-t from-gray-100 to-transparent bottom-0 h-1/3"></div></div></div>`;
+            return `
+            <div class="relative w-full h-[200px] md:h-[350px] bg-gradient-to-r from-blue-500 to-purple-600 overflow-hidden shadow-lg mb-6">
+                <div class="absolute inset-0 flex items-center justify-center text-white">
+                   <div class="text-center">
+                        <h1 class="text-4xl md:text-6xl font-extrabold mb-2 drop-shadow-md">Big Savings Festival</h1>
+                        <p class="text-xl md:text-2xl font-light opacity-90">Up to 60% off on top brands</p>
+                   </div>
+                </div>
+            </div>`;
         }
+
         function renderProductCard(p) {
-            return `<div class="bg-white p-4 z-30 flex flex-col justify-between h-full hover:shadow-lg transition-shadow duration-200 border border-transparent hover:border-gray-200 rounded-sm"><div onclick="window.selectSuggestion('${p.id}')" class="cursor-pointer"><div class="flex justify-center mb-4 h-48 items-center bg-gray-50 p-2"><img src="${p.image}" class="max-h-full max-w-full object-contain mix-blend-multiply" /></div><h3 class="text-sm font-medium line-clamp-2 hover:text-orange-600 mb-1">${p.title}</h3><div class="flex items-center mb-1 gap-1">${renderStars(p.rating)}<span class="text-xs text-amazon-blue ml-1">${p.reviews}</span></div><div class="mb-2"><span class="text-xs align-top">₹</span><span class="text-xl font-bold">${formatPrice(p.price)}</span></div><p class="text-xs text-gray-500 mb-2">FREE Delivery by Amazon</p></div><button onclick="addToCart('${p.id}')" class="w-full bg-amazon-yellow hover:bg-amazon-orange border border-amazon-orange rounded-full py-1 text-sm font-medium shadow-sm active:scale-95 transition-transform">Add to Cart</button></div>`;
+            return `
+            <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full border border-gray-100 group">
+                <div onclick="window.selectSuggestion('${p.id}')" class="cursor-pointer flex-grow p-4">
+                    <div class="flex justify-center mb-4 h-48 items-center bg-gray-50 rounded-lg p-2 group-hover:scale-105 transition-transform duration-300">
+                        <img src="${p.image}" class="max-h-full max-w-full object-contain mix-blend-multiply" />
+                    </div>
+                    <h3 class="text-gray-800 font-semibold line-clamp-2 mb-1 group-hover:text-mawa-primary transition-colors">${p.title}</h3>
+                    <div class="flex items-center mb-2 gap-1">
+                        ${renderStars(p.rating)}
+                        <span class="text-xs text-gray-500 ml-1">(${p.reviews})</span>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-xs align-top font-bold">₹</span>
+                        <span class="text-2xl font-bold text-gray-900">${formatPrice(p.price)}</span>
+                    </div>
+                    <p class="text-xs text-green-600 font-medium bg-green-50 inline-block px-2 py-0.5 rounded">Free Delivery</p>
+                </div>
+                <div class="p-4 pt-0">
+                    <button onclick="addToCart('${p.id}')" class="w-full bg-mawa-accent text-mawa-dark hover:bg-yellow-400 font-bold py-2 rounded-lg shadow-sm active:scale-95 transition-all">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>`;
         }
+
         function renderHome() {
             let productsToShow = state.products;
-            if(state.searchQuery) { productsToShow = state.products.filter(p => p.title.toLowerCase().includes(state.searchQuery.toLowerCase()) || p.category.toLowerCase().includes(state.searchQuery.toLowerCase())); }
-            return `${renderHero()}<div class="max-w-[1500px] mx-auto px-4 -mt-16 relative z-10 mb-8 pb-10"><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">${productsToShow.map(p => renderProductCard(p)).join('')}</div><div class="bg-white p-8 text-center mt-8 border-t border-b shadow-sm"><div class="text-xs text-gray-500 mb-2">See personalized recommendations</div><button class="bg-amazon-yellow border border-amazon-orange rounded px-20 py-1 text-sm font-bold shadow-sm">Sign in</button><div class="text-xs mt-2">New customer? <span class="text-amazon-blue hover:underline cursor-pointer">Start here.</span></div></div></div>`;
+            if(state.searchQuery) {
+                productsToShow = state.products.filter(p => 
+                    p.title.toLowerCase().includes(state.searchQuery.toLowerCase()) || 
+                    p.category.toLowerCase().includes(state.searchQuery.toLowerCase())
+                );
+            }
+
+            return `
+            ${renderHero()}
+            <div class="max-w-[1500px] mx-auto px-4 pb-10">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Recommended for You</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    ${productsToShow.map(p => renderProductCard(p)).join('')}
+                </div>
+            </div>
+            `;
         }
-        function renderProductDetails() { const p = state.selectedProduct; if(!p) return '<div class="p-8">Product Not Found</div>'; return `<div class="bg-white p-4 md:p-8 max-w-[1500px] mx-auto min-h-screen"><button onclick="setView('home')" class="mb-4 text-amazon-blue hover:underline text-sm">Back to results</button><div class="grid grid-cols-1 md:grid-cols-5 gap-8"><div class="md:col-span-2 flex justify-center sticky top-24 h-fit"><img src="${p.image}" class="max-h-[400px] object-contain"></div><div class="md:col-span-2"><h1 class="text-2xl font-medium mb-2">${p.title}</h1><div class="flex items-center gap-2 mb-2 text-sm">${renderStars(p.rating)}<span class="text-amazon-blue hover:underline">${p.reviews} ratings</span></div><div class="border-t border-b py-2 my-2 border-gray-200"><span class="bg-gray-800 text-white text-xs px-2 py-1 rounded">Amazon's Choice</span></div><div class="my-4"><span class="text-red-700 text-xl font-light">-15% </span><span class="text-3xl font-bold">₹${formatPrice(p.price)}</span><div class="text-gray-500 text-sm">M.R.P.: <span class="line-through">₹${formatPrice(p.price * 1.15)}</span></div></div><div class="text-sm space-y-2 mb-6"><p><strong>Brand:</strong> Generic</p><p><strong>Category:</strong> ${p.category}</p><p class="leading-relaxed">${p.description}</p></div></div><div class="md:col-span-1"><div class="border border-gray-300 rounded-lg p-4 shadow-sm"><h3 class="text-xl font-bold text-red-700 mb-2">₹${formatPrice(p.price)}</h3><p class="text-sm text-amazon-blue mb-4">FREE delivery <span class="font-bold text-black">Tomorrow</span></p><p class="text-lg text-green-700 font-medium mb-4">In Stock</p><button onclick="addToCart('${p.id}')" class="w-full bg-amazon-yellow hover:bg-amazon-orange rounded-full py-2 mb-2 shadow-sm font-medium">Add to Cart</button><button onclick="addToCart('${p.id}'); setView('cart')" class="w-full bg-amazon-orange hover:bg-[#b8813b] rounded-full py-2 shadow-sm font-medium">Buy Now</button><div class="mt-4 text-xs text-gray-600 space-y-1"><div class="flex gap-2"><span>Ships from</span> <span>Amazon</span></div><div class="flex gap-2"><span>Sold by</span> <span>Appario Retail</span></div></div></div></div></div></div>`; }
-        function renderCart() { if (state.cart.length === 0) { return `<div class="bg-white p-8 max-w-[1500px] mx-auto my-4 shadow-sm min-h-[50vh] flex flex-col items-center justify-center"><h2 class="text-2xl font-bold mb-4">Your Amazon Cart is empty.</h2><button onclick="setView('home')" class="text-amazon-blue hover:underline">Shop today's deals</button></div>`; } const subtotal = state.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0); const totalINR = formatPrice(subtotal); const count = state.cart.reduce((a, c) => a + c.quantity, 0); return `<div class="p-4 bg-gray-100 min-h-screen"><div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6"><div class="lg:col-span-3 bg-white p-6 shadow-sm"><h2 class="text-2xl font-medium border-b pb-4 mb-4">Shopping Cart</h2>${state.cart.map(item => `<div class="flex flex-col sm:flex-row gap-4 border-b py-6 last:border-0"><div class="w-full sm:w-48 flex justify-center"><img src="${item.image}" class="max-h-32 object-contain" /></div><div class="flex-grow"><div class="flex justify-between"><h3 class="text-lg font-medium line-clamp-2 hover:text-orange-600 hover:underline cursor-pointer">${item.title}</h3><span class="font-bold text-lg">₹${formatPrice(item.price)}</span></div><div class="text-green-700 text-sm mb-2">In Stock</div><div class="text-xs text-gray-500 mb-2">Eligible for FREE Shipping</div><div class="flex items-center gap-4 mt-2"><div class="flex items-center border rounded shadow-sm"><button onclick="updateQty('${item.id}', ${item.quantity - 1})" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 border-r">-</button><span class="px-4 py-1 font-medium">${item.quantity}</span><button onclick="updateQty('${item.id}', ${item.quantity + 1})" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 border-l">+</button></div><span class="text-gray-300">|</span><button onclick="removeFromCart('${item.id}')" class="text-amazon-blue text-sm hover:underline">Delete</button></div></div></div>`).join('')}<div class="text-right text-lg mt-4">Subtotal (${count} items): <span class="font-bold">₹${totalINR}</span></div></div><div class="lg:col-span-1 h-fit"><div class="bg-white p-6 shadow-sm"><div class="text-lg mb-4">Subtotal (${count} items): <span class="font-bold">₹${totalINR}</span></div><button onclick="setView('checkout')" class="w-full bg-amazon-yellow hover:bg-amazon-orange rounded-lg py-2 shadow-sm font-medium">Proceed to Buy</button></div></div></div></div>`; }
-        function renderCheckout() { const subtotal = state.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0); const totalINR = formatPrice(subtotal); return `<div class="max-w-[1000px] mx-auto p-4 md:p-8 bg-white min-h-screen"><div class="flex items-center justify-between border-b pb-4 mb-6"><h1 class="text-2xl font-medium">Checkout</h1><i class="ph ph-lock text-gray-400 text-2xl"></i></div><div class="flex flex-col gap-4"><div class="border border-gray-200 rounded p-4 bg-gray-50"><h3 class="font-bold text-gray-700 mb-2">1. Delivery Address</h3><p class="text-sm">John Doe<br>123, Tech Park, Hitech City<br>Hyderabad, Telangana</p></div><div class="border border-amazon-orange rounded p-4 bg-gray-50"><h3 class="font-bold text-amazon-orange mb-4">2. Payment Method</h3><div class="border border-amazon-orange bg-orange-50 p-4 rounded mb-4"><div class="flex items-center gap-2 mb-2 font-bold text-gray-700"><i class="ph ph-credit-card"></i> Credit / Debit Card</div><div class="grid grid-cols-2 gap-4 max-w-md"><input type="text" placeholder="XXXX XXXX XXXX XXXX" class="border p-2 rounded bg-white w-full col-span-2" disabled><input type="text" placeholder="MM/YY" class="border p-2 rounded bg-white w-full" disabled><input type="text" placeholder="CVV" class="border p-2 rounded bg-white w-full" disabled></div><p class="text-xs text-gray-500 mt-2">* Mock Payment</p></div><div class="border-t pt-4"><div class="flex justify-between text-lg font-bold mb-4 max-w-md"><span>Order Total:</span><span class="text-red-700">₹${totalINR}</span></div><button id="checkoutBtn" onclick="placeOrder()" class="bg-amazon-yellow hover:bg-amazon-orange px-8 py-2 rounded shadow-sm font-medium">Place your order</button></div></div></div></div>`; }
-        function renderOrders() { getDocs(collection(db, 'artifacts', appId, 'users', state.user.uid, 'orders')).then(snap => { const orders = snap.docs.map(d => ({id:d.id, ...d.data()})); const container = document.getElementById('orders-list'); if(!container) return; if(orders.length === 0) { container.innerHTML = '<p>No orders yet.</p>'; return; } container.innerHTML = orders.map(order => `<div class="border border-gray-300 rounded overflow-hidden mb-4"><div class="bg-gray-100 p-4 flex justify-between text-sm text-gray-600 border-b border-gray-200"><div><span class="block text-xs uppercase">Placed</span>${new Date(order.date).toLocaleDateString()}</div><div><span class="block text-xs uppercase">Total</span>₹${order.amount}</div><div><span class="block text-xs uppercase">ID</span>#${order.id.slice(0,8)}</div></div><div class="p-4 bg-white"><h3 class="font-bold text-lg mb-2 text-green-700">Arriving Tomorrow</h3>${order.items.map(i => `<div class="flex gap-4 mb-2"><img src="${i.image}" class="w-12 h-12 object-contain"><div><div class="font-medium text-amazon-blue">${i.title}</div><div class="text-xs">Qty: ${i.quantity}</div></div></div>`).join('')}</div></div>`).join(''); }); return `<div class="max-w-[1000px] mx-auto p-4 min-h-screen bg-white"><h1 class="text-2xl font-medium mb-6">Your Orders</h1><div id="orders-list">Loading...</div></div>`; }
-        function renderAdmin() { return `<div class="max-w-[1500px] mx-auto p-6 bg-gray-50 min-h-screen"><h1 class="text-3xl font-bold mb-8">Seller Dashboard</h1><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div class="bg-white p-6 rounded shadow-sm h-fit"><h2 class="text-xl font-bold mb-4">Add New Product</h2><form onsubmit="saveProduct(event)" class="space-y-4"><input name="title" class="w-full border p-2 rounded" placeholder="Product Title" required><input name="price" class="w-full border p-2 rounded" placeholder="Price (USD)" type="number" step="0.01" required><input name="category" class="w-full border p-2 rounded" placeholder="Category" required><input name="image" class="w-full border p-2 rounded" placeholder="Image URL" required><textarea name="description" class="w-full border p-2 rounded" placeholder="Description"></textarea><button type="submit" class="w-full bg-amazon-blue text-white py-2 rounded hover:opacity-90">Add Product</button></form></div><div class="md:col-span-2 space-y-4"><h2 class="text-xl font-bold">Inventory (${state.products.length})</h2>${state.products.map(p => `<div class="bg-white p-4 rounded shadow-sm flex justify-between items-center"><div class="flex gap-4 items-center"><img src="${p.image}" class="w-12 h-12 object-contain"><div><h3 class="font-medium line-clamp-1">${p.title}</h3><p class="text-sm text-gray-500">₹${formatPrice(p.price)}</p></div></div><button onclick="deleteProduct('${p.id}')" class="p-2 text-red-600 hover:bg-red-50 rounded"><i class="ph ph-trash"></i></button></div>`).join('')}</div></div></div>`; }
-        function renderFooter() { return `<footer class="bg-amazon-light text-white mt-auto"><div onclick="window.scrollTo(0,0)" class="bg-[#37475a] py-4 text-center text-sm hover:opacity-90 cursor-pointer">Back to top</div><div class="max-w-[1000px] mx-auto py-12 grid grid-cols-2 md:grid-cols-4 gap-8 px-4 text-sm text-gray-300"><div><h4 class="font-bold text-white mb-2">Get to Know Us</h4><ul class="space-y-1"><li>About Us</li><li>Careers</li><li>Press Releases</li></ul></div><div><h4 class="font-bold text-white mb-2">Connect with Us</h4><ul class="space-y-1"><li>Facebook</li><li>Twitter</li><li>Instagram</li></ul></div><div><h4 class="font-bold text-white mb-2">Make Money</h4><ul class="space-y-1"><li>Sell on Amazon</li><li>Accelerator</li><li>Global Selling</li></ul></div><div><h4 class="font-bold text-white mb-2">Let Us Help You</h4><ul class="space-y-1"><li>COVID-19</li><li>Your Account</li><li>Returns</li></ul></div></div><div class="border-t border-gray-600 py-8 text-center text-xs text-gray-400 bg-amazon-dark">© 1996-2024, Amazon.com, Inc. or its affiliates</div></footer>`; }
+
+        function renderProductDetails() {
+            const p = state.selectedProduct;
+            if(!p) return '<div class="p-8 text-center text-xl">Product Not Found</div>';
+
+            return `
+            <div class="bg-white p-4 md:p-8 max-w-[1500px] mx-auto min-h-screen">
+                <button onclick="setView('home')" class="mb-6 text-gray-500 hover:text-mawa-primary flex items-center gap-1 font-medium"><i class="ph-bold ph-arrow-left"></i> Back to Products</button>
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+                    <!-- Image -->
+                    <div class="md:col-span-2 flex justify-center bg-white p-8 rounded-2xl border border-gray-100">
+                        <img src="${p.image}" class="max-h-[400px] object-contain">
+                    </div>
+                    <!-- Details -->
+                    <div class="md:col-span-2">
+                        <h1 class="text-3xl font-bold mb-4 text-gray-900">${p.title}</h1>
+                        <div class="flex items-center gap-3 mb-4">
+                            ${renderStars(p.rating)}
+                            <span class="text-mawa-primary font-medium hover:underline cursor-pointer">${p.reviews} ratings</span>
+                        </div>
+                        <div class="my-6 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-red-600 text-lg font-bold">-15% </span>
+                                <span class="text-4xl font-extrabold text-gray-900">₹${formatPrice(p.price)}</span>
+                            </div>
+                            <div class="text-gray-500 text-sm mt-1">M.R.P.: <span class="line-through">₹${formatPrice(p.price * 1.15)}</span></div>
+                        </div>
+                        <div class="space-y-4 text-gray-700">
+                            <div class="flex gap-4"><span class="font-bold w-24">Brand:</span> <span>Generic</span></div>
+                            <div class="flex gap-4"><span class="font-bold w-24">Category:</span> <span>${p.category}</span></div>
+                            <div class="leading-relaxed border-t pt-4 mt-4">${p.description}</div>
+                        </div>
+                    </div>
+                    <!-- Buy Box -->
+                    <div class="md:col-span-1">
+                        <div class="border border-gray-200 rounded-2xl p-6 shadow-lg bg-white sticky top-24">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">₹${formatPrice(p.price)}</h3>
+                            <p class="text-sm text-green-600 font-bold mb-6">In Stock</p>
+                            
+                            <button onclick="addToCart('${p.id}')" class="w-full bg-mawa-accent text-mawa-dark hover:bg-yellow-400 rounded-xl py-3 mb-3 shadow-sm font-bold transition-all">Add to Cart</button>
+                            <button onclick="addToCart('${p.id}'); setView('cart')" class="w-full bg-mawa-primary text-white hover:bg-blue-700 rounded-xl py-3 shadow-sm font-bold transition-all">Buy Now</button>
+                            
+                            <div class="mt-6 text-xs text-gray-500 space-y-2 border-t pt-4">
+                                <div class="flex justify-between"><span>Ships from</span> <span class="font-bold">Mawa Kart</span></div>
+                                <div class="flex justify-between"><span>Sold by</span> <span class="font-bold">Mawa Retail</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderCart() {
+            if (state.cart.length === 0) {
+                return `
+                <div class="bg-white p-12 max-w-[1500px] mx-auto my-8 shadow-sm rounded-2xl flex flex-col items-center justify-center text-center">
+                    <i class="ph-duotone ph-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                    <h2 class="text-2xl font-bold mb-2 text-gray-800">Your Cart is empty</h2>
+                    <p class="text-gray-500 mb-6">Looks like you haven't added anything to your cart yet.</p>
+                    <button onclick="setView('home')" class="bg-mawa-primary text-white px-8 py-2 rounded-lg font-bold hover:bg-blue-700 transition-colors">Start Shopping</button>
+                </div>`;
+            }
+
+            const subtotal = state.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            const totalINR = formatPrice(subtotal);
+            const count = state.cart.reduce((a, c) => a + c.quantity, 0);
+
+            return `
+            <div class="p-6 bg-gray-50 min-h-screen">
+                <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Cart Items -->
+                    <div class="lg:col-span-3 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex justify-between items-center border-b pb-4 mb-4">
+                            <h2 class="text-2xl font-bold text-gray-900">Shopping Cart</h2>
+                            <span class="text-gray-500">${count} items</span>
+                        </div>
+                        ${state.cart.map(item => `
+                            <div class="flex flex-col sm:flex-row gap-6 border-b border-gray-100 py-6 last:border-0">
+                                <div class="w-full sm:w-48 flex justify-center bg-gray-50 rounded-lg p-2">
+                                    <img src="${item.image}" class="max-h-32 object-contain mix-blend-multiply" />
+                                </div>
+                                <div class="flex-grow">
+                                    <div class="flex justify-between mb-2">
+                                        <h3 class="text-lg font-bold text-gray-800 hover:text-mawa-primary cursor-pointer">${item.title}</h3>
+                                        <span class="font-bold text-xl text-gray-900">₹${formatPrice(item.price)}</span>
+                                    </div>
+                                    <div class="text-green-600 text-sm font-medium mb-4">In Stock</div>
+                                    <div class="flex items-center gap-6">
+                                        <div class="flex items-center border border-gray-300 rounded-lg">
+                                            <button onclick="updateQty('${item.id}', ${item.quantity - 1})" class="px-3 py-1 hover:bg-gray-100 text-gray-600">-</button>
+                                            <span class="px-4 py-1 font-bold text-gray-800 border-x border-gray-300">${item.quantity}</span>
+                                            <button onclick="updateQty('${item.id}', ${item.quantity + 1})" class="px-3 py-1 hover:bg-gray-100 text-gray-600">+</button>
+                                        </div>
+                                        <button onclick="removeFromCart('${item.id}')" class="text-red-500 text-sm font-medium hover:underline flex items-center gap-1"><i class="ph-bold ph-trash"></i> Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1 h-fit">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="text-lg mb-6 flex justify-between items-center">
+                                <span class="text-gray-600">Subtotal:</span>
+                                <span class="font-extrabold text-2xl text-gray-900">₹${totalINR}</span>
+                            </div>
+                            <button onclick="setView('checkout')" class="w-full bg-mawa-accent text-mawa-dark hover:bg-yellow-400 rounded-xl py-3 shadow-sm font-bold transition-all">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderCheckout() {
+             const subtotal = state.cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+             const totalINR = formatPrice(subtotal);
+
+            return `
+            <div class="max-w-[1000px] mx-auto p-4 md:p-8 bg-gray-50 min-h-screen">
+                <div class="flex items-center justify-between mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Checkout</h1>
+                    <div class="flex items-center gap-2 text-gray-500"><i class="ph-fill ph-lock-key text-green-600"></i> Secure Checkout</div>
+                </div>
+                <div class="grid gap-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="font-bold text-lg text-gray-900 mb-4 border-b pb-2">1. Shipping Address</h3>
+                        <p class="text-gray-600">John Doe<br>123, Tech Park, Hitech City<br>Hyderabad, Telangana</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="font-bold text-lg text-gray-900 mb-6 border-b pb-2">2. Payment Method</h3>
+                        <div class="bg-blue-50 border border-blue-100 p-6 rounded-xl mb-6">
+                            <div class="flex items-center gap-3 mb-4 font-bold text-mawa-primary">
+                                <i class="ph-fill ph-credit-card text-2xl"></i> Card Payment
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 max-w-md">
+                                <input type="text" placeholder="Card Number" class="border border-gray-300 p-3 rounded-lg bg-white w-full col-span-2" disabled>
+                                <input type="text" placeholder="MM/YY" class="border border-gray-300 p-3 rounded-lg bg-white w-full" disabled>
+                                <input type="text" placeholder="CVV" class="border border-gray-300 p-3 rounded-lg bg-white w-full" disabled>
+                            </div>
+                            <p class="text-xs text-blue-600 mt-3 flex items-center gap-1"><i class="ph-bold ph-info"></i> This is a secure mock payment environment.</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <div>
+                                <div class="text-sm text-gray-500">Order Total</div>
+                                <div class="text-3xl font-bold text-gray-900">₹${totalINR}</div>
+                            </div>
+                            <button id="checkoutBtn" onclick="placeOrder()" class="bg-mawa-primary hover:bg-blue-700 text-white px-8 py-3 rounded-xl shadow-lg font-bold transition-all">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderOrders() {
+             getDocs(collection(db, 'artifacts', appId, 'users', state.user.uid, 'orders')).then(snap => {
+                 const orders = snap.docs.map(d => ({id:d.id, ...d.data()}));
+                 const container = document.getElementById('orders-list');
+                 if(!container) return;
+                 if(orders.length === 0) { container.innerHTML = '<div class="text-center py-12 bg-white rounded-xl border border-gray-100"><p class="text-gray-500">You have no past orders.</p></div>'; return; }
+                 
+                 container.innerHTML = orders.map(order => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden mb-6">
+                        <div class="bg-gray-50 p-4 flex justify-between text-sm text-gray-600 border-b border-gray-200">
+                            <div><span class="block text-xs uppercase font-bold text-gray-400">Order Placed</span><span class="font-medium text-gray-800">${new Date(order.date).toLocaleDateString()}</span></div>
+                            <div><span class="block text-xs uppercase font-bold text-gray-400">Total</span><span class="font-medium text-gray-800">₹${order.amount}</span></div>
+                            <div><span class="block text-xs uppercase font-bold text-gray-400">Order ID</span><span class="font-mono text-gray-800">#${order.id.slice(0,8)}</span></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-4 text-green-600 flex items-center gap-2"><i class="ph-fill ph-check-circle"></i> Confirmed</h3>
+                            ${order.items.map(i => `
+                                <div class="flex gap-4 mb-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0 last:mb-0">
+                                    <img src="${i.image}" class="w-16 h-16 object-contain bg-gray-50 rounded p-1">
+                                    <div>
+                                        <div class="font-bold text-gray-800">${i.title}</div>
+                                        <div class="text-sm text-gray-500">Qty: ${i.quantity}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                 `).join('');
+             });
+
+             return `
+             <div class="max-w-[1000px] mx-auto p-6 min-h-screen">
+                <h1 class="text-3xl font-bold mb-8 text-gray-900">Your Orders</h1>
+                <div id="orders-list"><div class="animate-pulse flex space-x-4"><div class="flex-1 space-y-4 py-1"><div class="h-4 bg-gray-200 rounded w-3/4"></div><div class="space-y-2"><div class="h-4 bg-gray-200 rounded"></div><div class="h-4 bg-gray-200 rounded w-5/6"></div></div></div></div></div>
+             </div>`;
+        }
+
+        function renderAdmin() {
+             return `
+             <div class="max-w-[1500px] mx-auto p-8 bg-gray-50 min-h-screen">
+                <h1 class="text-3xl font-bold mb-8 text-gray-800">Seller Dashboard</h1>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 h-fit">
+                        <h2 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="ph-bold ph-plus-circle text-mawa-primary"></i> Add New Product</h2>
+                        <form onsubmit="saveProduct(event)" class="space-y-4">
+                            <input name="title" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Product Title" required>
+                            <input name="price" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Price (USD)" type="number" step="0.01" required>
+                            <input name="category" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Category" required>
+                            <input name="image" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Image URL (Unsplash/etc)" required>
+                            <textarea name="description" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-mawa-primary outline-none" placeholder="Description" rows="3"></textarea>
+                            <button type="submit" class="w-full bg-mawa-primary text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all">Add Product</button>
+                        </form>
+                    </div>
+                    <div class="md:col-span-2 space-y-4">
+                        <h2 class="text-xl font-bold text-gray-800">Inventory (${state.products.length})</h2>
+                        ${state.products.map(p => `
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center group hover:border-blue-200 transition-colors">
+                                <div class="flex gap-4 items-center">
+                                    <img src="${p.image}" class="w-12 h-12 object-contain bg-gray-50 rounded p-1">
+                                    <div>
+                                        <h3 class="font-bold text-gray-800 line-clamp-1">${p.title}</h3>
+                                        <p class="text-sm text-gray-500">₹${formatPrice(p.price)}</p>
+                                    </div>
+                                </div>
+                                <button onclick="deleteProduct('${p.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"><i class="ph-bold ph-trash text-xl"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderFooter() {
+            return `
+            <footer class="bg-gray-900 text-gray-300 mt-auto">
+                <div class="max-w-[1500px] mx-auto py-12 grid grid-cols-2 md:grid-cols-4 gap-8 px-6 text-sm">
+                    <div>
+                        <h4 class="font-bold text-white mb-4 text-lg">Mawa Kart</h4>
+                        <ul class="space-y-2"><li>About Us</li><li>Careers</li><li>Press</li></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-4 text-lg">Help</h4>
+                        <ul class="space-y-2"><li>Payments</li><li>Shipping</li><li>Returns</li></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-4 text-lg">Policy</h4>
+                        <ul class="space-y-2"><li>Return Policy</li><li>Terms of Use</li><li>Security</li></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-4 text-lg">Social</h4>
+                        <ul class="space-y-2"><li>Twitter</li><li>Facebook</li><li>Instagram</li></ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 py-8 text-center text-sm text-gray-500">
+                    © 2024 Mawa Kart. All rights reserved. Made with ❤️ for Mawa.
+                </div>
+            </footer>`;
+        }
 
         function render() {
             const appDiv = document.getElementById('app');
-            
             if(state.loading) {
-                appDiv.innerHTML = '<div class="h-screen flex items-center justify-center bg-gray-100"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500"></div></div>';
+                appDiv.innerHTML = '<div class="h-screen flex items-center justify-center bg-white"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-mawa-primary"></div></div>';
                 return;
             }
 
-            // MAWA: Check if user is logged in
             if (!state.user) {
                 appDiv.innerHTML = renderLogin();
                 return;
@@ -535,4 +795,4 @@
 
     </script>
 </body>
-  </html>
+</html>
